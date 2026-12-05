@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espacio RV - Mesa Azul Metálica</title>
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+</head>
+<body>
+  <a-scene>
+    <a-assets>
+      <a-asset-item id="mesa-azul" src="./assets/mesa-azul.glb"></a-asset-item>
+    </a-assets>
+
+    <!-- Atmósfera y paleta de contraste -->
+    <a-sky color="#18202C"></a-sky>
+    <a-plane rotation="-90 0 0" width="24" height="24" color="#263244"></a-plane>
+
+    <!-- Luces para resaltar el brillo metálico -->
+    <a-light type="ambient" color="#A7C7E7" intensity="0.65"></a-light>
+    <a-light type="directional" position="3 5 4" color="#FFF4E0" intensity="0.9"></a-light>
+    <a-light type="point" position="-2 2.5 -2" color="#7CE0F9" intensity="0.6"></a-light>
+
+    <!-- Mesa azul metálica + figuras geométricas colocadas sobre o alrededor de ella -->
+    <a-entity
+      gltf-model="#mesa-azul"
+      position="0 0 -3.5"
+      rotation="0 25 0"
+      scale="1 1 1">
+    </a-entity>
+
+    <!-- Objetos geométricos básicos acompañando la escena -->
+    <a-box position="-0.5 0.95 -3.5" width="0.35" height="0.35" depth="0.35" color="#F4A261"></a-box>
+    <a-sphere position="0.45 1.05 -3.4" radius="0.22" color="#E9C46A"></a-sphere>
+    <a-cylinder position="1.8 0.6 -4" radius="0.35" height="1.2" color="#3D5A80"></a-cylinder>
+
+    <!-- Cámara con mirada y desplazamiento WASD/flechas -->
+    <a-entity id="rig" position="0 1.6 1.5">
+      <a-camera look-controls wasd-controls="acceleration: 18"></a-camera>
+    </a-entity>
+  </a-scene>
+</body>
+</html>
